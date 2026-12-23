@@ -1,0 +1,22 @@
+/* ---------- Panel fijo ---------- */
+.panel {
+  position: sticky; top: var(--gap); height: calc(100vh - 2 * var(--gap)); height: calc(100dvh - 2 * var(--gap));
+  display: flex; flex-direction: column; justify-content: center; overflow-y: auto; scrollbar-width: none;
+  padding: 32px; border-radius: var(--round); background: #fff;
+}
+.panel__photo { flex: none; align-self: center; width: 168px; height: 168px; border-radius: 40px; }
+.panel :is(h1, .panel__role) { text-align: center; }
+.panel h1 { margin-top: 24px; font-size: clamp(2.125rem, 2.9vw, 2.75rem); font-weight: 600; line-height: 1; letter-spacing: -.035em; }
+.panel__role { margin-top: 12px; color: var(--blue); font-size: 1.1875rem; font-weight: 600; }
+.panel__contact { display: grid; gap: 14px; width: 100%; max-width: 248px; margin: 36px auto 0; }
+.btn {
+  display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 1.5px solid #d5dbe8; border-radius: 999px;
+  color: var(--ink); font-size: 1.0625rem; font-weight: 500; text-decoration: none; transition: background-color .2s, border-color .2s;
+}
+.btn:hover { border-color: var(--ink); }
+.btn--main { border-color: var(--orange); background: var(--orange); color: #1c0d00; font-weight: 600; }
+.btn--main:hover { border-color: #ff944a; background: #ff944a; }
+.panel__social { display: flex; justify-content: center; gap: 28px; margin-top: 14px; }
+.panel__social a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--muted); transition: color .2s; }
+.panel__social a:hover { color: var(--blue); }
+.panel__social svg { width: 24px; height: 24px; fill: currentColor; }

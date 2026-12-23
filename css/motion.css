@@ -1,0 +1,17 @@
+/* ---------- Movimiento: cada pantalla sube dentro de su bloque al entrar ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .tile__art > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    @keyframes rise { from { transform: translateY(110px); } }
+    .gap i { transform-origin: right; animation: grow linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    @keyframes grow { from { transform: scaleX(0); } }
+  }
+  .call p { animation: say 9s var(--ease) infinite both; }
+  .call .ana { animation-delay: 1.2s; }
+  .call .warn { animation-delay: 2.4s; }
+  @keyframes say { 0% { opacity: 0; transform: translateY(14px) scale(.94); } 6%, 72% { opacity: 1; transform: none; } 78%, 100% { opacity: 0; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
